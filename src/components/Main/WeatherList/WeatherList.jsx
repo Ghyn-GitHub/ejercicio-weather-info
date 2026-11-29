@@ -13,6 +13,7 @@ const WeatherList = () => {
   
 
   useEffect(() => {
+    let ignore = false;
     const fetchForecast = async () => {
       try {
         const query = coords
@@ -25,7 +26,7 @@ const WeatherList = () => {
         }
 
         const data = await response.json();
-        console.log(data);
+        if (ignore) return;
 
         const newData = data.list.map((item) => ({
           id: uuidv4(),
@@ -37,12 +38,17 @@ const WeatherList = () => {
         setForecasts(newData);
         setError("");
       } catch (err) {
+        if (ignore) return;
         console.error(err);
         setForecasts([]);
         setError("No se ha podido cargar el pronóstico. Revisa la ciudad y tu conexión.")
       }
     }
     fetchForecast();
+
+    return () => {
+      ignore = true;
+    }
   }, [city, coords])
 
   useEffect(() => {
