@@ -1,12 +1,12 @@
-
+import "./WeatherCard.css";
 
 const WeatherCard = ({ time, temp, desc, icon}) => {
   return (
-    <article>
-      <p>{time}</p>
-      <p>{temp} °C</p>
-      <p>{desc}</p>
-      <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt="" width="100" height="100" />
+    <article className="weather-card" data-weather={desc}>
+      <p className="weather-card-time">{time}</p>
+      <p className="weather-card-temp">{temp} °C</p>
+      <p className="weather-card-desc">{desc}</p>
+      <img className="weather-card-icon" src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt="" width="100" height="100" />
     </article>
   );
 };

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { v4 as uuidv4} from "uuid";
 import WeatherCard from "./WeatherCard";
+import "./WeatherList.css";
 
 const API_KEY = import.meta.env.VITE_API_KEY;
 
@@ -79,17 +80,19 @@ const WeatherList = () => {
   
 
   return (
-    <section>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="city">Ciudad</label>
-        <input id="city" type="text" value={inputValue} onChange={handleChange} />
-        <button type="submit">Buscar</button>
+    <section className="weather">
+      <form className="search" onSubmit={handleSubmit}>
+        <label className="search-label" htmlFor="city">Ciudad</label>
+        <input className="search-input" id="city" type="text" value={inputValue} onChange={handleChange} />
+        <button className="search-button" type="submit">Buscar</button>
       </form>
-      <h2>Pronóstico de {coords ? "tu ubicación" : city}</h2>
-      {error && <p role="alert">{error}</p>}
-      {forecasts.map((forecast) => (
-        <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} icon={forecast.icon} />
-      ))}
+      <h2 className="weather-title">Pronóstico de {coords ? "tu ubicación" : city}</h2>
+      {error && <p className="weather-error" role="alert">{error}</p>}
+      <div className="weather-list">
+        {forecasts.map((forecast) => (
+          <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} icon={forecast.icon} />
+        ))}
+      </div>
     </section>
   );
 };

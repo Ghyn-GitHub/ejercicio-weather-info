@@ -1,0 +1,111 @@
+/* Buscador: la etiqueta arriba y, debajo, el input y el botón */
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 8px;
+}
+
+.search-label {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
+
+.search-input,
+.search-button {
+  min-height: 44px;
+  border-radius: var(--radius-small);
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-h);
+  background: var(--surface);
+}
+
+.search-button {
+  padding: 8px 20px;
+  border: 0;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.search-button:hover {
+  background: var(--accent-hover);
+}
+
+.search-input:focus-visible,
+.search-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.weather-title {
+  margin-block: 28px 16px;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* Evita que un nombre muy largo se salga de la pantalla */
+  overflow-wrap: anywhere;
+}
+
+.weather-error {
+  padding: 14px 16px;
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-small);
+  color: var(--error-text);
+  background: var(--error-bg);
+}
+
+/* Tarjetas: en móvil, una columna */
+.weather-list {
+  display: grid;
+  gap: 8px;
+}
+
+/* Desde 600px: tarjetas en cuadrícula */
+@media (min-width: 600px) {
+  .weather-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Desde 768px: título a la izquierda y buscador a la derecha */
+@media (min-width: 768px) {
+  .weather {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas:
+      'title search'
+      'error error'
+      'list list';
+    column-gap: 32px;
+    align-items: end;
+  }
+
+  .search {
+    grid-area: search;
+  }
+
+  .weather-title {
+    grid-area: title;
+    margin: 0;
+    font-size: 2.25rem;
+  }
+
+  .weather-error {
+    grid-area: error;
+    margin-top: 32px;
+  }
+
+  .weather-list {
+    grid-area: list;
+    margin-top: 32px;
+  }
+}

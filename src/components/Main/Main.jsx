@@ -1,8 +1,9 @@
 import WeatherList from './WeatherList'
+import './Main.css'
 
 const Main = () => {
   return (
-    <main>
+    <main className="container main">
       <WeatherList />
     </main>
   )
