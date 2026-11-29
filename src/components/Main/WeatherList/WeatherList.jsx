@@ -4,25 +4,15 @@ import WeatherCard from "./WeatherCard";
 
 const API_KEY = import.meta.env.VITE_API_KEY;
 
-const initialForecasts = [
-  {id: uuidv4(), time:"17:00", temp: 19, desc:"clear"},
-  {id: uuidv4(), time:"18:00", temp: 18, desc:"clouds"},
-  {id: uuidv4(), time:"19:00", temp: 17, desc:"rain"},
-  {id: uuidv4(), time:"20:00", temp: 16, desc:"clear"},
-]
-
-const newForecasts = [
-  {id: uuidv4(), time:"21:00", temp: 17, desc:"clear"},
-  {id: uuidv4(), time:"22:00", temp: 16, desc:"clouds"},
-]
-
 const WeatherList = () => {
-  const [forecasts, setForecasts] = useState(initialForecasts);
+  const [forecasts, setForecasts] = useState([]);
+  const [city, setCity] = useState("Madrid");
+  const [inputValue, setInputValue] = useState("");
 
   useEffect(() => {
     const fetchForecast = async () => {
       try {
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=Madrid&units=metric&appid=${API_KEY}`);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&appid=${API_KEY}`);
 
         if (!response.ok) {
           throw new Error(`Error ${response.status}`);
@@ -43,16 +33,30 @@ const WeatherList = () => {
       }
     }
     fetchForecast();
-  }, [])
+  }, [city])
 
-  const handleClick = () => {
-    setForecasts(newForecasts);
-  } 
+  const handleChange = (event) => {
+    setInputValue(event.target.value);
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const newCity = inputValue.trim();
+    if (!newCity) return;
+
+    setCity(newCity);
+    setInputValue("");
+  }
 
   return (
     <section>
-      <h2>Pronóstico</h2>
-      <button type="button" onClick={handleClick}>Cambiar ciudad</button>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="city">Ciudad</label>
+        <input id="city" type="text" value={inputValue} onChange={handleChange} />
+        <button type="submit">Buscar</button>
+      </form>
+      <h2>Pronóstico de {city}</h2>
       {forecasts.map((forecast) => (
         <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} />
       ))}
