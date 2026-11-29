@@ -8,11 +8,13 @@ const WeatherList = () => {
   const [forecasts, setForecasts] = useState([]);
   const [city, setCity] = useState("Madrid");
   const [inputValue, setInputValue] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchForecast = async () => {
       try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&appid=${API_KEY}`);
+
 
         if (!response.ok) {
           throw new Error(`Error ${response.status}`);
@@ -28,8 +30,11 @@ const WeatherList = () => {
           desc: item.weather[0].main,
         }))
         setForecasts(newData);
-      } catch (error) {
-        console.error(error);
+        setError("");
+      } catch (err) {
+        console.error(err);
+        setForecasts([]);
+        setError("No se ha podido cargar el pronóstico. Revisa la ciudad y tu conexión.")
       }
     }
     fetchForecast();
@@ -57,6 +62,7 @@ const WeatherList = () => {
         <button type="submit">Buscar</button>
       </form>
       <h2>Pronóstico de {city}</h2>
+      {error && <p role="alert">{error}</p>}
       {forecasts.map((forecast) => (
         <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} />
       ))}
