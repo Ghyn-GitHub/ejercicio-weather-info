@@ -15,7 +15,6 @@ const WeatherList = () => {
       try {
         const response = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&units=metric&appid=${API_KEY}`);
 
-
         if (!response.ok) {
           throw new Error(`Error ${response.status}`);
         }
@@ -28,6 +27,7 @@ const WeatherList = () => {
           time: item.dt_txt,
           temp: item.main.temp,
           desc: item.weather[0].main,
+          icon: item.weather[0].icon,
         }))
         setForecasts(newData);
         setError("");
@@ -64,7 +64,7 @@ const WeatherList = () => {
       <h2>Pronóstico de {city}</h2>
       {error && <p role="alert">{error}</p>}
       {forecasts.map((forecast) => (
-        <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} />
+        <WeatherCard key={forecast.id} time={forecast.time} temp={forecast.temp} desc={forecast.desc} icon={forecast.icon} />
       ))}
     </section>
   );
