@@ -31,7 +31,7 @@ const WeatherList = () => {
 
         const newData = data.list.map((item) => ({
           id: uuidv4(),
-          time: item.dt_txt,
+          time: (item.dt + data.city.timezone) * 1000,
           temp: item.main.temp,
           desc: item.weather[0].main,
           icon: item.weather[0].icon,
