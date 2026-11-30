@@ -1,0 +1,109 @@
+/* En móvil, la tarjeta es una fila: icono | hora y estado | temperatura */
+.weather-card {
+  /* Color del cielo por defecto (niebla, polvo...) */
+  --sky: #93a8ba;
+
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon time temp'
+    'icon desc temp';
+  column-gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  /* Mezcla un poco del color del cielo con el fondo de la tarjeta */
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--sky) 16%, var(--surface)),
+    var(--surface) 75%
+  );
+}
+
+/* El cielo cambia según el valor de data-weather */
+.weather-card[data-weather='Clear'] {
+  --sky: #74b9ea;
+}
+
+.weather-card[data-weather='Clouds'] {
+  --sky: #93abc2;
+}
+
+.weather-card[data-weather='Rain'],
+.weather-card[data-weather='Drizzle'] {
+  --sky: #6797c9;
+}
+
+.weather-card[data-weather='Thunderstorm'] {
+  --sky: #8886c0;
+}
+
+.weather-card[data-weather='Snow'] {
+  --sky: #94c3d9;
+}
+
+/* Noche despejada: el código del icono es 01n */
+.weather-card:has(.weather-card-icon[src*='01n']) {
+  --sky: #929bd0;
+}
+
+.weather-card-icon {
+  grid-area: icon;
+  align-self: center;
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-small);
+  background: var(--sky);
+}
+
+.weather-card-time {
+  grid-area: time;
+  align-self: end;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-card-desc {
+  grid-area: desc;
+  color: var(--text-h);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.weather-card-temp {
+  grid-area: temp;
+  align-self: center;
+  color: var(--text-h);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Desde 600px, la tarjeta es vertical */
+@media (min-width: 600px) {
+  .weather-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'time'
+      'icon'
+      'temp'
+      'desc';
+    padding: 16px 20px 20px;
+  }
+
+  .weather-card-icon {
+    margin-block: 16px;
+  }
+
+  .weather-card-temp {
+    font-size: 2rem;
+  }
+
+  .weather-card-desc {
+    margin-top: 4px;
+  }
+}

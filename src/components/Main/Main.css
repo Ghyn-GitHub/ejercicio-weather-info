@@ -1,0 +1,11 @@
+.main {
+  /* Ocupa el espacio libre para que el footer quede siempre abajo */
+  flex: 1;
+  padding-block: 20px 48px;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding-block: 40px 64px;
+  }
+}
